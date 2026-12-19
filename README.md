@@ -40,11 +40,7 @@ are aggregates and are dropped.
 has -99 in ISO_A3_EH and KOS in ADM0_A3, while the World Bank uses XKX. After setting its key to XKX,
 **144 map units** have a value.
 
-*Why ISO_A3 misses two large countries, and why many units still have no value.* ISO_A3 stores -99 for France and
-Norway, so they cannot match the World Bank's FRA and NOR; ISO_A3_EH carries their real codes. Many units still
-lack a value for three reasons: the World Bank has no 2023 figure for 43 economies (for example Iran, Afghanistan,
-Cuba); some map units are not World Bank economies (Taiwan, Antarctica, Somaliland); and 31 small states with
-data, such as Tonga, are too small to have a polygon at 1:110m.
+*Why ISO_A3 misses two large countries, and why many units still have no value.* ISO_A3 holds -99 for France and Norway, so they cannot match the World Bank's FRA and NOR, while ISO_A3_EH carries their real codes. Many map units still have no value for two reasons. The World Bank reports no 2023 figure for 43 economies, such as Iran, Afghanistan and Cuba. And some map units are not World Bank economies at all, for example Taiwan, Antarctica and Somaliland.
 
 **1.4 Focus country: Colombia.** 2023 value: **2.76% of GDP** (2.756). It has a map unit after the join (key COL
 matches directly).
@@ -73,11 +69,7 @@ gray = no data.
 
 ![Q2: Web Mercator beside Equal Earth](figures/q2_mercator_vs_equal_earth.svg)
 
-**2.3 Which projection for a choropleth.** An equal-area projection such as Equal Earth, because readers judge a
-choropleth by how much of the page each color covers. In Web Mercator Africa gets 10.2% of the map but has 22.2% of
-the area in Equal Earth, while Europe swells from 17.1% to 31.1%. A high-remittance African country therefore looks
-far less important than a European one of the same true size. Equal Earth keeps areas proportional, so amount of
-color matches amount of land.
+**2.3 Which projection for a choropleth.** A choropleth should use an equal-area projection such as Equal Earth, because readers judge a map by how much of the page each color covers. In Web Mercator, Africa takes only 10.2% of the map against its true 22.2%, while Europe is inflated from 17.1% to 31.1%. An African country would therefore look less important than a European one of the same real size. Equal Earth keeps areas proportional, so the amount of color matches the amount of land.
 
 ## Question 3: Mapping change
 
@@ -92,10 +84,7 @@ color matches amount of land.
 
 ![Q3: change in remittances 2013 to 2023](figures/q3_change_map.svg)
 
-**3.3 Why the midpoint is zero.** Zero is the point of no change, so the neutral color must sit there: hue then
-tells direction and darkness tells size. If one side of the scale were longer, the same change (say +10 and -10)
-would get different shades, and the neutral color would drift to a nonzero value, so small rises or falls could
-look like "no change" and readers would misjudge both direction and size.
+**3.3 Why the midpoint is zero.** Zero means no change, so the neutral color must sit there: the hue then shows the direction and the darkness shows the size. If one side of the scale were longer, a rise of 10 and a fall of 10 would get different shades, and the neutral color would drift to a value that is not zero. Small rises or falls could then look like "no change", and readers would misjudge both direction and size.
 
 ## Bonus: Dorling cartogram
 `figures/bonus_dorling.svg`: each country is a circle with area proportional to its 2023 population, colored by 2023
@@ -103,6 +92,4 @@ remittances (% of GDP).
 
 ![Bonus: Dorling cartogram](figures/bonus_dorling.svg)
 
-The land map gives the most space to Russia, Canada and Australia, where remittances are tiny. The cartogram sizes
-countries by people, so India and Pakistan become large and show how many people live in low- or high-remittance
-countries, while small heavily dependent places such as Tonga and Samoa stay visible instead of disappearing.
+The Question 1 map gives the most space to Russia, Canada and Australia, where remittances are tiny, because land area sets the amount of ink. The Dorling cartogram sizes each country by its population, so it shows how many people live in low- or high-remittance countries. India and Pakistan become large, and small heavily dependent places such as Tonga and Samoa stay visible instead of vanishing.
